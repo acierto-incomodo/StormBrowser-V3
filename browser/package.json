@@ -9,9 +9,9 @@
     "start": "electron .",
     "clean": "if exist dist rd /s /q dist",
     "prebuild": "npm run clean",
-    "build:win": "npm run prebuild && electron-builder --win",
-    "build:linux": "electron-builder --linux",
-    "build:all": "npm run prebuild && electron-builder --win --linux"
+    "build:win": "npm run prebuild && electron-builder --win --publish never",
+    "build:linux": "electron-builder --linux --publish never",
+    "build:all": "npm run prebuild && electron-builder --win --linux --publish never"
   },
   "build": {
     "appId": "com.stormgamesstudios.stormbrowser",

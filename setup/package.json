@@ -8,7 +8,7 @@
     "start": "electron .",
     "clean": "if exist dist rd /s /q dist",
     "prebuild": "npm run clean",
-    "build": "npm run prebuild && electron-builder --win"
+    "build": "npm run prebuild && electron-builder --win --publish never"
   },
   "build": {
     "appId": "com.stormgamesstudios.stormbrowser",
