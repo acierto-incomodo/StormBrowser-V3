@@ -17,6 +17,7 @@ const SEARCH_ENGINES = {
   ecosia: "https://www.ecosia.org/search?q=",
 };
 const AI_PROVIDER_URLS = {
+  cardinalai: "https://cardinal-ai-web.vercel.app/",
   gemini: "https://gemini.google.com/app",
   chatgpt: "https://chatgpt.com/",
   claude: "https://claude.ai/new",
