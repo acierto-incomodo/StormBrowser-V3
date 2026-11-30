@@ -416,9 +416,14 @@ body {
 #webview-container.gemini-open,
 #new-tab-page.gemini-open {
   right: clamp(320px, 32vw, 440px);
+  padding: 5px;
+  margin: 5px;
+  border-radius: 25px;
 }
 #webview-container,
 #new-tab-page {
+  padding: 0px;
+  margin: 0px;
   transition: right 0.18s ease;
 }
 #gemini-sidebar {
@@ -430,6 +435,9 @@ body {
   background: var(--bg-base);
   border-left: 1px solid var(--border);
   z-index: 2;
+  padding: 5px;
+  margin: 5px;
+  border-radius: 10px;
 }
 #gemini-sidebar.hidden {
   display: none;
