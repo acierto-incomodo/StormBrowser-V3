@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   release-windows:
-    name: Release Windows
+    name: Build Windows
     runs-on: windows-latest
 
     steps:
@@ -31,17 +31,20 @@ jobs:
       - name: Build Windows
         run: npx -w browser electron-builder --publish never
 
-      - name: Build Windows setup
-        run: npx -w browser electron-builder --publish never
-
-      - name: Upload Windows browser files
+      - name: Upload Windows browser artifacts
         uses: actions/upload-artifact@v4
         with:
           name: StormBrowser-Windows
           path: browser/dist/*
           if-no-files-found: error
 
-      - name: Upload Windows setup file
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Setup Windows
+        run: npx -w setup electron-builder --publish never
+
+      - name: Upload Windows setup artifact
         uses: actions/upload-artifact@v4
         with:
           name: StormBrowser-Setup-Windows
@@ -49,7 +52,7 @@ jobs:
           if-no-files-found: error
 
   release-linux:
-    name: Release Linux
+    name: Build Linux
     runs-on: ubuntu-24.04
 
     steps:
@@ -62,16 +65,23 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder fuse3
+
+      - name: Configure Flatpak
+        run: |
+          flatpak remote-add --user --if-not-exists flathub \
+            https://flathub.org/repo/flathub.flatpakrepo
+
       - name: Install dependencies
         run: npm ci
 
-      - name: Install Linux dependencies
-        run: sudo apt-get update && sudo apt-get install -y fakeroot dpkg
-
       - name: Build Linux
-        run: npx -w setup electron-builder --publish never
+        run: npx -w browser electron-builder --publish never
 
-      - name: Upload Linux files
+      - name: Upload Linux artifacts
         uses: actions/upload-artifact@v4
         with:
           name: StormBrowser-Linux
