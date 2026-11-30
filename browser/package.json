@@ -81,7 +81,7 @@
       "createDesktopShortcut": true,
       "differentialPackage": true,
       "include": "installer.nsh",
-      "artifactName": "${productName}-Setup-${version}.${ext}"
+      "artifactName": "${productName}-${version}.${ext}"
     }
   },
   "devDependencies": {
