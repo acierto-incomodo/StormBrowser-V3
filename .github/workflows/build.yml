@@ -87,6 +87,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: StormBrowser-Linux
-          path: dist/*
+          path: browser/dist/*
           if-no-files-found: error
           retention-days: 14
